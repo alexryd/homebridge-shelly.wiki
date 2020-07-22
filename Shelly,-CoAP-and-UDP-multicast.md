@@ -1,3 +1,13 @@
 Shelly devices use [CoAP](https://en.m.wikipedia.org/wiki/Constrained_Application_Protocol) to announce their presence in a network, as well as to broadcast status updates. These announcements are sent as UDP multicast messages (to IP address 224.0.1.187). This plugin listens for these messages to automatically detect all Shelly devices and to react to changes, such as when a light is turned on or when a sensor reports a new temperature. It doesn’t however use CoAP to control Shelly devices, such as turning a light on or off. These commands are sent over HTTP.
 
 In a simple network setup, where the Shelly devices and the device running homebridge are connected to the same Wifi router, this usually works really well. Problems may arise though in more complex network setups, with multiple access points, switches, firewalls etc., or when homebridge is running in a virtual machine. In these circumstances, UDP multicast messages may not be propagated properly to all devices in the network. Accessing the Shelly devices through their web interfaces or the Shelly app will still work though as that uses HTTP, not CoAP.
+
+# Common Issues
+## Devices aren’t discovered
+When no CoAP messages reach this plugin, devices simply won’t be discovered at all. This can be true for some or all of Shelly devices, depending on your network configuration.
+
+## Devices aren’t updated properly
+In some cases, some CoAP messages are received, but most of them aren’t. This will result in your Shelly devices being discovered (at least eventually) but updates to them aren’t seen. For instance, when you turn a light on using the physical switch, the light isn’t displayed as on in the Home app.
+
+## Devices can be turned on but not off
+When a device has been discovered but updates aren’t received properly, you can end up with a switch or a light that can only be turned on but not off when using the Home app. This is because the command to turn a switch or light on is sent over HTTP, but the CoAP status update telling this plugin that it actually turned on is never received. To HomeKit, the device will thus remain off, and subsequent requests to toggle the switch or light will always try to turn it on.
