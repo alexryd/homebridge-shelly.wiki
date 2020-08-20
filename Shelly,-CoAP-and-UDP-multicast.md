@@ -17,3 +17,6 @@ When a device has been discovered but updates aren’t received properly, you ca
 The goal of this plugin has always been simplicity. CoAP enables integrations with zero configuration and no additional software. MQTT on the other hand requires a broker and that every device is configured to communicate with that broker. Also, enabling MQTT on a Shelly device will automatically disable cloud services.
 
 That said, it’s not impossible that this plugin will gain support for MQTT in the future, for those users that have issues with CoAP but don’t mind installing and configuring an MQTT broker.
+
+## Why not use HTTP?
+Devices can’t be discovered using HTTP only, so every device would have to be added manually. Status updates would then have to be retrieved by either polling at regular intervals or setting up “URL actions” (webhooks) on each device. Polling doesn’t work well with battery powered devices that only come online sporadically, and changes aren’t seen immediately. URL actions, on the other hand, aren’t available for all device properties.
