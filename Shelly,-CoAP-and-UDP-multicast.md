@@ -11,3 +11,9 @@ In some cases, some CoAP messages are received, but most of them aren’t. This 
 
 ## Devices can be turned on but not off
 When a device has been discovered but updates aren’t received properly, you can end up with a switch or a light that can only be turned on but not off when using the Home app. This is because the command to turn a switch or light on is sent over HTTP, but the CoAP status update telling this plugin that it actually turned on is never received. To HomeKit, the device will thus remain off, and subsequent requests to toggle the switch or light will always try to turn it on.
+
+# Frequently asked questions
+## Why not use MQTT?
+The goal of this plugin has always been simplicity. CoAP enables integrations with zero configuration and no additional software. MQTT on the other hand requires a broker and that every device is configured to communicate with that broker. Also, enabling MQTT on a Shelly device will automatically disable cloud services.
+
+That said, it’s not impossible that this plugin will gain support for MQTT in the future, for those users that have issues with CoAP but don’t mind installing and configuring an MQTT broker.
