@@ -14,7 +14,8 @@ When a device has been discovered but updates aren’t received properly, you ca
 
 # Solutions
 - Your router may need to be configured to activate IP multicast routing or forwarding. If and how this can be configured varies widely between routers.
-- If you can connect homebridge and your Shelly devices to the same router with as few obstacles between them as possible, that usually helps.
+- If you can connect homebridge and your Shelly devices to the same router with as few obstacles between them as possible, that usually helps. Changing to a different router might also help.
+- If your homebridge device has multiple network interfaces, you can try setting the `networkInterface` configuration option.
 - In some cases, a solution could be to run a simple program or script that forwards CoAP messages from a device in your network that can receive multicast messages to your homebridge device. Constructing such a program would only require a few lines of code.
 
 # Frequently asked questions
