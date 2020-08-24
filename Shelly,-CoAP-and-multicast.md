@@ -13,7 +13,13 @@ In some cases, some CoAP messages are received, but most of them aren’t. This 
 When a device has been discovered but updates aren’t received properly, you can end up with a switch or a light that can only be turned on but not off when using the Home app. This is because the command to turn a switch or light on is sent over HTTP, but the CoAP status update telling this plugin that it actually turned on is never received. To HomeKit, the device will thus remain off, and subsequent requests to toggle the switch or light will always try to turn it on.
 
 # Solutions
-- Your router may need to be configured to activate IP multicast routing or forwarding. If and how this can be configured varies widely between routers.
+- Your router may need to be configured to activate IP multicast routing or forwarding. If and how this can be configured varies widely between routers. Here are some examples of settings that have worked for some users:
+  - Turning off _Beamforming_ for TP Link Deco M5. [#152](https://github.com/alexryd/homebridge-shelly/issues/152#issuecomment-666240279)
+  - Disabling _Broadcast filtering_, _Multicast transmission filtering_ and _Dynamic multicast optimization_. [#152](https://github.com/alexryd/homebridge-shelly/issues/152#issuecomment-673654513)
+  - Enabling _Convert IP Multicast to Unicast_ for AeroHive. [#147](https://github.com/alexryd/homebridge-shelly/issues/147#issuecomment-659466507)
+  - Enabling _Port Isolation_ for UniFi. [#109](https://github.com/alexryd/homebridge-shelly/issues/109#issuecomment-656642407)
+  - Turning off _WMM_ for the 2.4 GHz spectrum. [#104](https://github.com/alexryd/homebridge-shelly/issues/104#issuecomment-623215260)
+  - Disabling _Optimize multicast data_. [#19](https://github.com/alexryd/homebridge-shelly/issues/19#issuecomment-487652343)
 - If you can connect homebridge and your Shelly devices to the same router with as few obstacles between them as possible, that usually helps. Changing to a different router might also help.
 - If your homebridge device has multiple network interfaces, you can try setting the `networkInterface` configuration option.
 - In some cases, a solution could be to run a simple program or script that forwards CoAP messages from a device in your network that can receive multicast messages to your homebridge device. Constructing such a program would only require a few lines of code.
