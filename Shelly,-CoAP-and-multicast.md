@@ -12,6 +12,12 @@ In some cases, some CoAP messages are received, but most of them aren’t. This 
 ## Devices can be turned on but not off
 When a device has been discovered but updates aren’t received properly, you can end up with a switch or a light that can only be turned on but not off when using the Home app. This is because the command to turn a switch or light on is sent over HTTP, but the CoAP status update telling this plugin that it actually turned on is never received. To HomeKit, the device will thus remain off, and subsequent requests to toggle the switch or light will always try to turn it on.
 
+# Troubleshooting
+To find out if CoAP multicast messages are properly received from your Shelly device, you can do some of the following:
+- Install the shellies library by running `npm install -g shellies`, then run `shellies listen`. It will show you when it detects a device and whenever a property on the device is changed. If you don't see any output from your device here, it most likely means you have an issue with your network.
+- Run tcpdump `tcpdump -s0 dst 224.0.1.187 and port 5683`. It will show you when CoAP multicast messages are being picked up. If you don't see any output, you probably have an issue with your network.
+- Run netcat `nc -kluw 0 224.0.1.187 5683`. The output from this command won't be easy to read, but if you do see some output, at least you are receiving CoAP multicast data (though if you have multiple Shelly devices, it can be hard to tell which one it's coming from). If you don't see any output, you probably have an issue with your network.
+
 # Solutions
 - Your router may need to be configured to activate IP multicast routing or forwarding. If and how this can be configured varies widely between routers. Here are some examples of settings that have worked for some users:
   - Turning off _Beamforming_ for TP Link Deco M5. [#152](https://github.com/alexryd/homebridge-shelly/issues/152#issuecomment-666240279)
