@@ -27,7 +27,7 @@ To find out if CoAP multicast messages are properly received from your Shelly de
   - Turning off _WMM_ for the 2.4 GHz spectrum. [#104](https://github.com/alexryd/homebridge-shelly/issues/104#issuecomment-623215260)
   - Disabling _Optimize multicast data_. [#19](https://github.com/alexryd/homebridge-shelly/issues/19#issuecomment-487652343)
 - If you can connect homebridge and your Shelly devices to the same router with as few obstacles between them as possible, that usually helps. Changing to a different router might also help.
-- If your homebridge device has multiple network interfaces, you can try setting the `networkInterface` configuration option.
+- If your homebridge device has multiple network interfaces, you can try setting the `networkInterface` configuration option of this plugin to the local IP address of the interface you are using.
 - In some cases, a solution could be to run a simple program or script that forwards CoAP messages from a device in your network that can receive multicast messages to your homebridge device. Constructing such a program would only require a few lines of code.
 
 # Frequently asked questions
