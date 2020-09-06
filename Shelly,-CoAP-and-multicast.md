@@ -18,6 +18,8 @@ To find out if CoAP multicast messages are properly received from your Shelly de
 - Run tcpdump `tcpdump -s0 dst 224.0.1.187 and port 5683`. It will show you when CoAP multicast messages are being picked up. If you don't see any output, you probably have an issue with your network.
 - Run netcat `nc -kluw 0 224.0.1.187 5683`. The output from this command won't be easy to read, but if you do see some output, at least you are receiving CoAP multicast data (though if you have multiple Shelly devices, it can be hard to tell which one it's coming from). If you don't see any output, you probably have an issue with your network.
 
+Run these commands on the same device that you are running homebridge on to see if it receives multicast messages, or on other devices to see if multicast messages are received in other parts of your network.
+
 # Solutions
 - Your router may need to be configured to activate IP multicast routing or forwarding. If and how this can be configured varies widely between routers. Here are some examples of settings that have worked for some users:
   - Turning off _Beamforming_ for TP Link Deco M5. [#152](https://github.com/alexryd/homebridge-shelly/issues/152#issuecomment-666240279)
