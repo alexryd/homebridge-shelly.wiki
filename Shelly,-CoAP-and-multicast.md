@@ -10,7 +10,7 @@ When no CoAP messages reach this plugin, devices simply won’t be discovered at
 In some cases, some CoAP messages are received, but most of them aren’t. This will result in your Shelly devices being discovered (at least eventually) but updates to them aren’t seen. For instance, when you turn a light on using the physical switch, the light isn’t displayed as on in the Home app.
 
 ## Devices can be turned on but not off
-When a device has been discovered but updates aren’t received properly, you can end up with a switch or a light that can only be turned on but not off when using the Home app. This is because the command to turn a switch or light on is sent over HTTP, but the CoAP status update telling this plugin that it actually turned on is never received. To HomeKit, the device will thus remain off, and subsequent requests to toggle the switch or light will always try to turn it on.
+When a device has been discovered but updates aren’t received properly, you can end up with a switch or a light that can only be turned on but not off when using the Home app. This is because the command to turn a switch or light on is sent over HTTP, but the CoAP status update telling this plugin that it actually turned on is never received. To HomeKit, the device will thus remain off, and subsequent requests to toggle the switch or light will always try to turn it on. For dimmable lights, dimming will still work as that doesn’t need a status update the same way a toggle command does.
 
 # Troubleshooting
 To find out if CoAP multicast messages are properly received from your Shelly device, you can do some of the following:
