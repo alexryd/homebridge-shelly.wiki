@@ -28,6 +28,8 @@ Run these commands on the same device that you are running homebridge on to see 
   - Enabling _Port Isolation_ for UniFi. [#109](https://github.com/alexryd/homebridge-shelly/issues/109#issuecomment-656642407)
   - Turning off _WMM_ for the 2.4 GHz spectrum. [#104](https://github.com/alexryd/homebridge-shelly/issues/104#issuecomment-623215260)
   - Disabling _Optimize multicast data_. [#19](https://github.com/alexryd/homebridge-shelly/issues/19#issuecomment-487652343)
+
+  You can also find some useful points in [this article](https://jlian.co/post/reliable-homekit/). Though it covers HomeKit and Bonjour/mDNS, the same settings may be useful for Shelly devices as mDNS uses multicast data too.
 - If you can connect homebridge and your Shelly devices to the same router with as few obstacles between them as possible, that usually helps. Changing to a different router might also help.
 - If your homebridge device has multiple network interfaces, you can try setting the `networkInterface` configuration option of this plugin to the name (such as `eth0`, `wlan0` or `en0`) or the local IP address (such as `192.168.1.2`) of the interface you are using.
 
