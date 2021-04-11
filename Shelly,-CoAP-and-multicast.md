@@ -1,3 +1,13 @@
+### Update
+As of firmware version 1.10.0, Shelly devices now also support CoAP over unicast to work around the issues with multicast. If you experience the symptoms described below, try the following:
+
+1. Open the web interface of your Shelly device.
+2. Go to `Settings -> Advanced - Developer Settings`.
+3. Set `CoIoT peer` to the IP address of your device running homebridge and port 5683, e.g. `192.168.1.100:5683`.
+4. Click Save. The device will now use unicast instead of multicast. No other configuration is needed.
+
+---
+
 Shelly devices use [CoAP](https://en.m.wikipedia.org/wiki/Constrained_Application_Protocol) to announce their presence in a network, as well as to broadcast status updates. These announcements are sent as [IP multicast](https://en.m.wikipedia.org/wiki/Multicast) messages (to IP address 224.0.1.187 and UDP port 5683). This plugin listens for these messages to automatically discover all Shelly devices and to react to changes, such as when a light is turned on or when a sensor reports a new temperature. It doesn’t however use CoAP to control Shelly devices, such as turning a light on or off. These commands are sent over HTTP.
 
 In a simple network setup, where the Shelly devices and the device running homebridge are connected to the same Wifi router, this usually works really well. Problems may arise though in more complex setups, with multiple access points, mesh networks, switches, firewalls etc., when homebridge is running in a virtual machine, or when there are multiple subnets. In these circumstances, multicast messages may not be routed properly to all devices in the network. Accessing the Shelly devices through their web interfaces or the Shelly app will still work though as that uses HTTP, not CoAP.
