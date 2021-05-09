@@ -1,4 +1,4 @@
-### Update
+### Update (March, 2021)
 As of firmware version 1.10.0, Shelly devices now also support CoAP over unicast to work around the issues with multicast. If you experience the symptoms described below, try the following:
 
 1. Open the web interface of your Shelly device.
